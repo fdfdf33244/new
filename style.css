@@ -1,0 +1,142 @@
+/* Базовая стилизация и центрирование */
+html, body {
+	height: 100%;
+	margin: 0;
+	font-family: "Segoe UI", Roboto, Arial, sans-serif;
+	background: #f7f7f7;
+}
+
+.center {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+
+.center h1 {
+	font-size: 64px;
+	margin: 0 0 20px;
+	color: #222;
+	user-select: none;
+}
+
+.buttons {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 14px;
+	position: relative;
+}
+
+.btn {
+	padding: 12px 22px;
+	font-size: 20px;
+	border-radius: 8px;
+	border: none;
+	cursor: pointer;
+	box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+	transition: transform .12s ease, left .25s ease, top .25s ease;
+}
+
+.btn:active { transform: scale(.97); }
+
+.yes {
+	background: #28a745;
+	color: #fff;
+	margin-right: 14px;
+}
+
+/* кнопка "нет" фиксируется в окне и перемещается скриптом */
+.no {
+	background: #dc3545;
+	color: #fff;
+	position: fixed;
+	left: 50%;
+	top: 55%;
+	transform: translate(-50%, -50%);
+	z-index: 1000;
+}
+
+.message {
+	position: fixed;
+	left: 50%;
+	top: 20px;
+	transform: translateX(-50%) translateY(-6px);
+	background: rgba(0,0,0,0.85);
+	color: #fff;
+	padding: 10px 16px;
+	border-radius: 8px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .18s ease, transform .18s ease;
+}
+
+.message.visible {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* сообщение под кнопкой "да" */
+.yes-wrap {
+	display: inline-block;
+	text-align: center;
+}
+
+.inline-message {
+	margin-top: 8px;
+	font-size: 18px;
+	color: #222;
+	min-height: 1.2em; /* чтобы не прыгал layout при скрытии */
+	opacity: 0;
+	transition: opacity .18s ease;
+}
+
+.inline-message.visible {
+	opacity: 1;
+}
+
+@media (max-width: 480px) {
+	.center h1 { 
+		font-size: 40px; 
+	}
+	
+	.buttons { 
+		flex-direction: column;
+		gap: 16px;
+		width: 100%;
+		max-width: 320px;
+		padding: 0 10px;
+		box-sizing: border-box;
+	}
+	
+	.btn { 
+		font-size: 18px; 
+		padding: 14px 20px; 
+		border-radius: 10px; 
+		width: 100%;
+		min-height: 48px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	
+	.yes { 
+		margin-right: 0; 
+	}
+	
+	.yes-wrap { 
+		width: 100%;
+		text-align: center;
+	}
+
+	/* для мобильных убираем фиксированное позиционирование убегающей кнопки */
+	.no {
+		position: static !important;
+		left: auto !important;
+		top: auto !important;
+		transform: none !important;
+		width: 100%;
+	}
+}

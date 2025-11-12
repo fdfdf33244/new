@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>мем сосал — мемы и шутки</title>
+    <meta name="description" content="Мемы и шутки про 'мем сосал' — сборка популярных изображений и шутливый контент. Заходи, смотри мемы 'мем сосал' на нашей странице.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://example.com/" />
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="мем сосал — мемы и шутки" />
+    <meta property="og:description" content="Мемы и шутки про 'мем сосал' — заходи, смотри и делись." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="https://example.com/og-image.png" />
+    
+    <style>
+        /* Базовая стилизация и центрирование */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f7f7f7;
+        }
+        
+        .center {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .center h1 {
+            font-size: 64px;
+            margin: 0 0 20px;
+            color: #222;
+            user-select: none;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+        
+        .btn {
+            padding: 12px 22px;
+            font-size: 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            transition: transform .12s ease, left .25s ease, top .25s ease;
+        }
+        
+        .btn:active { transform: scale(.97); }
+        
+        .yes {
+            background: #28a745;
+            color: #fff;
+            margin-right: 14px;
+        }
+        
+        /* кнопка "нет" фиксируется в окне и перемещается скриптом */
+        .no {
+            background: #dc3545;
+            color: #fff;
+            position: fixed;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+        
+        /* сообщение под кнопкой "да" */
+        .yes-wrap {
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .inline-message {
+            margin-top: 8px;
+            font-size: 18px;
+            color: #222;
+            min-height: 1.2em; /* чтобы не прыгал layout при скрытии */
+            opacity: 0;
+            transition: opacity .18s ease;
+        }
+        
+        .inline-message.visible {
+            opacity: 1;
+        }
+        
+        @media (max-width: 480px) {
+            .center h1 { 
+                font-size: 40px; 
+            }
+            
+            .buttons { 
+                flex-direction: column;
+                gap: 16px;
+                width: 100%;
+                max-width: 320px;
+                padding: 0 10px;
+                box-sizing: border-box;
+            }
+            
+            .btn { 
+                font-size: 18px; 
+                padding: 14px 20px; 
+                border-radius: 10px; 
+                width: 100%;
+                min-height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .yes { 
+                margin-right: 0; 
+            }
+            
+            .yes-wrap { 
+                width: 100%;
+                text-align: center;
+            }
+
+            /* для мобильных убираем фиксированное позиционирование убегающей кнопки */
+            .no {
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                transform: none !important;
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Structured data: WebSite -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "мем сосал",
+        "url": "https://example.com/",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://example.com/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="center">
+        <h1>сосал?</h1>
+        <div class="buttons">
+            <div class="yes-wrap">
+                <button id="yesBtn" class="btn yes">да</button>
+                <div id="yesMessage" class="inline-message" aria-hidden="true"></div>
+            </div>
+            <button id="noBtn" class="btn no">нет</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const yesMessage = document.getElementById('yesMessage');
+
+            // Убедимся, что кнопка "нет" фиксирована и стоит рядом с "да"
+            function placeNoNearYes() {
+                const r = yesBtn.getBoundingClientRect();
+                // позиция справа от кнопки "да"
+                const left = Math.min(window.innerWidth - noBtn.offsetWidth - 8, r.right + 12);
+                const top = Math.max(8, Math.min(window.innerHeight - noBtn.offsetHeight - 8, r.top + (r.height - noBtn.offsetHeight) / 2));
+                noBtn.style.left = left + 'px';
+                noBtn.style.top = top + 'px';
+            }
+
+            // случайная позиция внутри окна
+            function moveNoRandom() {
+                const padding = 8;
+                const maxX = Math.max(0, window.innerWidth - noBtn.offsetWidth - padding);
+                const maxY = Math.max(0, window.innerHeight - noBtn.offsetHeight - padding);
+                const x = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+                const y = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+
+            // Инициализация — адаптивное поведение
+            let fleeingEnabled = false;
+
+            const handleMouseEnter = moveNoRandom;
+            const handleClick = function (e) { e.preventDefault(); moveNoRandom(); };
+            const handleTouch = function (e) { e.preventDefault(); moveNoRandom(); };
+
+            function enableFleeing() {
+                if (fleeingEnabled) return;
+                fleeingEnabled = true;
+                noBtn.style.position = 'fixed';
+                noBtn.style.transition = 'left .22s ease, top .22s ease';
+                // позиционирование рядом с 'да'
+                setTimeout(placeNoNearYes, 20);
+                window.addEventListener('resize', placeNoNearYes);
+                noBtn.addEventListener('mouseenter', handleMouseEnter);
+                noBtn.addEventListener('click', handleClick);
+                noBtn.addEventListener('touchstart', handleTouch, {passive:false});
+                console.log('✓ Fleeing включено');
+            }
+
+            function disableFleeing() {
+                if (!fleeingEnabled) return;
+                fleeingEnabled = false;
+                window.removeEventListener('resize', placeNoNearYes);
+                noBtn.removeEventListener('mouseenter', handleMouseEnter);
+                noBtn.removeEventListener('click', handleClick);
+                noBtn.removeEventListener('touchstart', handleTouch, {passive:false});
+                // вернуть в поток документа — очистить инлайн-стили
+                noBtn.style.cssText = '';
+                console.log('✓ Fleeing отключено: кнопка в потоке');
+            }
+
+            function setupAdaptive() {
+                const isMobile = window.innerWidth <= 480;
+                console.log('setupAdaptive: width =', window.innerWidth, ', isMobile =', isMobile);
+                if (isMobile) {
+                    disableFleeing();
+                } else {
+                    enableFleeing();
+                }
+            }
+
+            setupAdaptive();
+            window.addEventListener('resize', function () {
+                // при изменении ширины переключаем поведение
+                setupAdaptive();
+            });
+
+            // Обработка "да" — показываем сообщение под кнопкой
+            yesBtn.addEventListener('click', function () {
+                yesMessage.textContent = 'ну я так и понял 😏';
+                yesMessage.setAttribute('aria-hidden', 'false');
+                yesMessage.classList.add('visible');
+                console.log('✓ Клик на "да"');
+                // скрыть через 2.5 секунды
+                setTimeout(function () {
+                    yesMessage.classList.remove('visible');
+                    yesMessage.setAttribute('aria-hidden', 'true');
+                }, 2500);
+            });
+
+            console.log('✓ Скрипт инициализирован');
+        });
+    </script>
+</body>
+</html>
